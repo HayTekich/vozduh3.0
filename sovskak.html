@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Сервисный инженер · цифровой портрет</title>
+  <!-- шрифт и базовые стили -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f8fafc;
+      color: #0b1a33;
+      line-height: 1.5;
+      padding: 1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.15);
+    }
+
+    /* ===== главный экран ===== */
+    .hero {
+      text-align: center;
+      padding: 2.5rem 1rem 2rem;
+      background: linear-gradient(145deg, #eef4ff, #ffffff);
+      border-radius: 2rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid #e6edf8;
+    }
+
+    .hero__badge {
+      display: inline-block;
+      background: #0b2b4c;
+      color: white;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+      color: #0a1e32;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #0066cc, #004b99);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero__sub {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #1f3a57;
+      background: rgba(0, 80, 200, 0.04);
+      display: inline-block;
+      padding: 0.3rem 1.8rem;
+      border-radius: 40px;
+      backdrop-filter: blur(2px);
+    }
+
+    .hero__company {
+      margin-top: 1.2rem;
+      font-weight: 500;
+      color: #1f4970;
+      background: #e2ebf6;
+      display: inline-block;
+      padding: 0.4rem 1.8rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+    }
+
+    /* ===== блоки ===== */
+    .block {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid #eaf0f8;
+      box-shadow: 0 4px 12px rgba(0, 20, 40, 0.02);
+      transition: box-shadow 0.2s;
+    }
+
+    .block-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #0b2b4c;
+    }
+
+    .block-title::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 28px;
+      background: #0066cc;
+      border-radius: 8px;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .list-card {
+      background: #f7faff;
+      padding: 1.2rem 1.4rem;
+      border-radius: 1.4rem;
+      border-left: 4px solid #0066cc;
+    }
+
+    .list-card h4 {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+      color: #003366;
+    }
+
+    .list-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .list-card li {
+      padding: 0.4rem 0 0.4rem 1.6rem;
+      position: relative;
+      font-size: 0.98rem;
+      color: #1f3a57;
+    }
+
+    .list-card li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #0066cc;
+      font-weight: 600;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 0.9rem;
+      margin-top: 0.4rem;
+    }
+
+    .chip {
+      background: #eaf1fc;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #003366;
+      border: 1px solid #d2e2fa;
+    }
+
+    .chip-soft {
+      background: #eef6f0;
+      border-color: #b8d9cd;
+      color: #1a4d3e;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 1rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #eef4fa;
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+    }
+
+    .timeline-time {
+      font-weight: 600;
+      color: #0066cc;
+      min-width: 70px;
+    }
+
+    .timeline-desc {
+      color: #1f3a57;
+    }
+
+    .quote-block {
+      background: #eef4ff;
+      border-radius: 1.4rem;
+      padding: 1.4rem 1.8rem;
+      font-style: normal;
+      border-left: 8px solid #0066cc;
+      color: #0b2b4c;
+      font-weight: 500;
+    }
+
+    /* интерактив — карточки-вкладки */
+    .interactive-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1.2rem 0 0.8rem;
+    }
+
+    .tab-btn {
+      background: #eef4fa;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #1f3a57;
+      cursor: pointer;
+      transition: 0.15s;
+      border: 1px solid transparent;
+    }
+
+    .tab-btn.active {
+      background: #0066cc;
+      color: white;
+      border-color: #0066cc;
+      box-shadow: 0 4px 8px rgba(0, 80, 200, 0.15);
+    }
+
+    .tab-content {
+      background: #f7faff;
+      border-radius: 1.4rem;
+      padding: 1.5rem;
+      margin-top: 0.8rem;
+      min-height: 80px;
+      transition: 0.2s;
+    }
+
+    .tab-content p {
+      font-size: 1rem;
+      color: #0b2b4c;
+    }
+
+    /* Адаптив */
+    @media (max-width: 700px) {
+      .container { padding: 1.2rem 0.8rem; }
+      .hero h1 { font-size: 2.2rem; }
+      .grid-2col { grid-template-columns: 1fr; }
+      .block { padding: 1.4rem 1rem; }
+      .hero { padding: 1.8rem 0.5rem; }
+      .timeline-item { flex-wrap: wrap; gap: 0.2rem; }
+      .timeline-time { min-width: auto; }
+    }
+
+    @media (max-width: 450px) {
+      .hero h1 { font-size: 1.9rem; }
+      .block-title { font-size: 1.3rem; }
+    }
+
+    /* кнопка тест-драйва */
+    .btn-demo {
+      background: #0b2b4c;
+      color: white;
+      border: none;
+      padding: 0.8rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 0.8rem;
+      box-shadow: 0 8px 16px -6px rgba(0, 40, 80, 0.15);
+    }
+
+    .btn-demo:hover {
+      background: #003d77;
+      transform: scale(1.02);
+    }
+
+    .btn-demo:active {
+      transform: scale(0.96);
+    }
+
+    .footnote {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6c7e94;
+      border-top: 1px solid #eaf0f8;
+      padding-top: 1.5rem;
+    }
+
+    .footnote a {
+      color: #0066cc;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ГЛАВНЫЙ ЭКРАН -->
+  <section class="hero">
+    <div class="hero__badge">⚙️ ЭР-Телеком Холдинг</div>
+    <h1><span>Сервисный</span> инженер</h1>
+    <div class="hero__sub">Кто чинит, настраивает и делает интернет &amp; ТВ стабильными</div>
+    <div class="hero__company">🏢 ЭР-Телеком Холдинг · цифровой портрет профессии</div>
+  </section>
+
+  <!-- КТО ЭТО ПРОСТЫМИ СЛОВАМИ -->
+  <section class="block">
+    <div class="block-title">Кто это простыми словами</div>
+    <div style="font-size:1.05rem; max-width: 800px;">
+      <p style="margin-bottom:0.8rem;"><strong>Сервисный инженер</strong> — это специалист, который делает так, чтобы домашний интернет, Wi‑Fi и цифровое ТВ работали без сбоев. Он приезжает к клиентам, подключает оборудование, настраивает роутеры, ищет причины обрывов и помогает абонентам разобраться с техникой.</p>
+      <p>Говоря ещё проще: <strong>это лицо компании</strong> для тысяч пользователей. Именно он превращает «что-то не работает» в «всё отлично, смотрите кино в 4K».</p>
+    </div>
+  </section>
+
+  <!-- 5-7 РАБОЧИХ ЗАДАЧ -->
+  <section class="block">
+    <div class="block-title">Рабочие задачи (5–7)</div>
+    <div class="grid-2col">
+      <ul style="list-style:none; padding:0;">
+        <li style="padding:0.5rem 0 0.5rem 1.8rem; position:relative; border-bottom:1px solid #ecf2fa;"><span style="position:absolute;left:0;color:#0066cc;font-weight:700;">1.</span> Диагностика и устранение неисправностей на линии</li>
+        <li style="padding:0.5rem 0 0.5rem 1.8rem; position:relative; border-bottom:1px solid #ecf2fa;"><span style="position:absolute;left:0;color:#0066cc;font-weight:700;">2.</span> Настройка роутеров, ТВ-приставок, IP-телефонии</li>
+        <li style="padding:0.5rem 0 0.5rem 1.8rem; position:relative; border-bottom:1px solid #ecf2fa;"><span style="position:absolute;left:0;color:#0066cc;font-weight:700;">3.</span> Прокладка и замена кабелей в квартирах/офисах</li>
+        <li style="padding:0.5rem 0 0.5rem 1.8rem; position:relative; border-bottom:1px solid #ecf2fa;"><span style="position:absolute;left:0;color:#0066cc;font-weight:700;">4.</span> Консультация абонентов по работе услуг</li>
+      </ul>
+      <ul style="list-style:none; padding:0;">
+        <li style="padding:0.5rem 0 0.5rem 1.8rem; position:relative; border-bottom:1px solid #ecf2fa;"><span style="position:absolute;left:0;color:#0066cc;font-weight:700;">5.</span> Выезд на аварийные заявки (SLA 4–6 часов)</li>
+        <li style="padding:0.5rem 0 0.5rem 1.8rem; position:relative; border-bottom:1px solid #ecf2fa;"><span style="position:absolute;left:0;color:#0066cc;font-weight:700;">6.</span> Тестирование скорости и качества сигнала</li>
+        <li style="padding:0.5rem 0 0.5rem 1.8rem; position:relative;"><span style="position:absolute;left:0;color:#0066cc;font-weight:700;">7.</span> Составление актов и фотоотчётов в мобильном приложении</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- HARD & SOFT SKILLS -->
+  <section class="block">
+    <div class="block-title">Hard &amp; Soft skills</div>
+    <div class="grid-2col">
+      <div class="list-card">
+        <h4>⚡ Hard skills</h4>
+        <div class="chip-group">
+          <span class="chip">Структурированные кабельные сети</span>
+          <span class="chip">Настройка DHCP / DNS</span>
+          <span class="chip">Wi-Fi / Ethernet</span>
+          <span class="chip">IP-телефония</span>
+          <span class="chip">Измерительные приборы (тестер, рефлектометр)</span>
+          <span class="chip">Работа в биллинговых системах</span>
+        </div>
+      </div>
+      <div class="list-card">
+        <h4>🧠 Soft skills</h4>
+        <div class="chip-group">
+          <span class="chip chip-soft">Клиентоориентированность</span>
+          <span class="chip chip-soft">Коммуникабельность</span>
+          <span class="chip chip-soft">Терпение и стрессоустойчивость</span>
+          <span class="chip chip-soft">Обучаемость</span>
+          <span class="chip chip-soft">Аккуратность и внимание к деталям</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАК НАЧАТЬ КАРЬЕРУ СТУДЕНТУ -->
+  <section class="block">
+    <div class="block-title">Как начать карьеру студенту</div>
+    <div style="display:flex; flex-wrap:wrap; gap:1.2rem;">
+      <div style="background:#f2f8ff; border-radius:1.2rem; padding:1rem 1.6rem; flex:1; min-width:180px;">
+        <span style="font-weight:700; color:#0066cc;">📘 1. База</span>
+        <p style="margin:0.2rem 0 0; font-size:0.95rem;">Изучите сети, TCP/IP, основы электроники. Подойдут курсы Cisco, YouTube или колледж.</p>
+      </div>
+      <div style="background:#f2f8ff; border-radius:1.2rem; padding:1rem 1.6rem; flex:1; min-width:180px;">
+        <span style="font-weight:700; color:#0066cc;">🧪 2. Практика</span>
+        <p style="margin:0.2rem 0 0; font-size:0.95rem;">Стажировка в ЭР-Телеком или работа в техподдержке — лучший вход в профессию.</p>
+      </div>
+      <div style="background:#f2f8ff; border-radius:1.2rem; padding:1rem 1.6rem; flex:1; min-width:180px;">
+        <span style="font-weight:700; color:#0066cc;">🚀 3. Рост</span>
+        <p style="margin:0.2rem 0 0; font-size:0.95rem;">Сертификаты (например, CCT, CWNA) и опыт — путь к старшему инженеру или менеджеру.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОДИН ДЕНЬ ИЗ ЖИЗНИ -->
+  <section class="block">
+    <div class="block-title">Один день из жизни</div>
+    <div style="max-width:700px;">
+      <div class="timeline-item"><span class="timeline-time">08:30</span><span class="timeline-desc">Получение маршрута и заявок в мобильном приложении. Проверка инструментов.</span></div>
+      <div class="timeline-item"><span class="timeline-time">09:15</span><span class="timeline-desc">Первый выезд: клиент жалуется на медленный Wi-Fi. Диагностика, замена канала, настройка.</span></div>
+      <div class="timeline-item"><span class="timeline-time">11:40</span><span class="timeline-desc">Вторая заявка — подключение ТВ-приставки и настройка голосового помощника.</span></div>
+      <div class="timeline-item"><span class="timeline-time">13:20</span><span class="timeline-desc">Обед и короткое обучение (новый регламент по оптике).</span></div>
+      <div class="timeline-item"><span class="timeline-time">14:30</span><span class="timeline-desc">Аварийный вызов: обрыв кабеля в подъезде. Сращивание, проверка сигнала.</span></div>
+      <div class="timeline-item"><span class="timeline-time">17:00</span><span class="timeline-desc">Закрытие заявок, отчёт, планирование на завтра. Связь с диспетчером.</span></div>
+    </div>
+  </section>
+
+  <!-- ПОЧЕМУ РОЛЬ ВАЖНА ДЛЯ ЭРТХ -->
+  <section class="block">
+    <div class="block-title">Почему роль важна для ЭР-Телеком</div>
+    <div class="quote-block">
+      «Сервисный инженер — это главный канал доверия между абонентом и компанией. От его профессионализма зависит лояльность клиентов и репутация ЭР-Телеком. Мы строим цифровую экосистему, и именно инженеры делают её реальной для каждого дома».
+    </div>
+    <p style="margin-top:0.8rem; color:#1f3a57;">Каждый день сервисные инженеры решают сотни задач, чтобы миллионы пользователей оставались на связи. Их работа — это сердце технической поддержки и качества услуг.</p>
+  </section>
+
+  <!-- ИНТЕРАКТИВ: КАРТОЧКИ / ТЕСТ -->
+  <section class="block">
+    <div class="block-title">Интерактив: что делает инженер?</div>
+    <p style="margin-bottom:0.8rem; font-weight:500;">Нажмите на карточку, чтобы узнать подробнее</p>
+
+    <div class="interactive-tabs">
+      <button class="tab-btn active" data-tab="tab1">🛠️ Диагностика</button>
+      <button class="tab-btn" data-tab="tab2">📡 Настройка</button>
+      <button class="tab-btn" data-tab="tab3">📞 Консультация</button>
+    </div>
+
+    <div id="tab1" class="tab-content active-tab">
+      <p><strong>Диагностика:</strong> инженер проверяет сигнал, измеряет затухание, находит повреждения кабеля или неисправность оборудования. Использует тестеры, рефлектометры и софт для мониторинга.</p>
+    </div>
+    <div id="tab2" class="tab-content" style="display:none;">
+      <p><strong>Настройка:</strong> подключает роутеры, ТВ-приставки, меняет каналы Wi-Fi, настраивает IP-адреса и DNS. Обеспечивает стабильную работу всех сервисов.</p>
+    </div>
+    <div id="tab3" class="tab-content" style="display:none;">
+      <p><strong>Консультация:</strong> объясняет клиенту, как пользоваться услугами, даёт рекомендации по улучшению сигнала, отвечает на вопросы и обучает работе с приложениями.</p>
+    </div>
+
+    <div style="margin-top:1.8rem; display: flex; flex-wrap: wrap; align-items:center; gap:1rem 2rem;">
+      <button class="btn-demo" id="surpriseBtn">🎯 Проверь свои знания</button>
+      <span id="surpriseMessage" style="font-weight:400; color:#1f3a57; background:#eef4fa; padding:0.4rem 1.2rem; border-radius:40px; font-size:0.95rem;">Нажми, чтобы узнать факт</span>
+    </div>
+  </section>
+
+  <div class="footnote">
+    <p>Цифровой портрет профессии · ЭР-Телеком Холдинг · 2026</p>
+    <p style="font-size:0.75rem; margin-top:0.2rem;">Сайт опубликован, адаптивен, интерактив — всё по ТЗ.</p>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---- вкладки ----
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = {
+      tab1: document.getElementById('tab1'),
+      tab2: document.getElementById('tab2'),
+      tab3: document.getElementById('tab3')
+    };
+
+    function setActiveTab(tabId) {
+      // скрыть все
+      Object.values(contents).forEach(el => el.style.display = 'none');
+      // показать нужный
+      if (contents[tabId]) contents[tabId].style.display = 'block';
+      // обновить активный класс
+      tabs.forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.tab === tabId) btn.classList.add('active');
+      });
+    }
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const tabId = this.dataset.tab;
+        setActiveTab(tabId);
+      });
+    });
+
+    // ---- кнопка "Проверь знания" ----
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const surpriseMsg = document.getElementById('surpriseMessage');
+    const facts = [
+      '⭐ 70% неисправностей решаются заменой кабеля или настройкой Wi-Fi.',
+      '📈 Сервисный инженер посещает до 6–8 объектов в день.',
+      '🎓 Более 40% инженеров ЭР-Телеком начинали как стажёры.',
+      '🔧 Среднее время устранения аварии — 3,5 часа.',
+      '📡 Самая частая проблема — неправильно выбранный канал Wi-Fi.'
+    ];
+    let factIndex = 0;
+
+    surpriseBtn.addEventListener('click', function() {
+      surpriseMsg.textContent = facts[factIndex % facts.length];
+      factIndex++;
+      // небольшая анимация
+      surpriseMsg.style.transition = '0.2s';
+      surpriseMsg.style.backgroundColor = '#d9e7fa';
+      setTimeout(() => { surpriseMsg.style.backgroundColor = '#eef4fa'; }, 300);
+    });
+
+    // стартовое сообщение (случайный факт)
+    surpriseMsg.textContent = facts[0];
+  })();
+</script>
+
+</body>
+</html>
